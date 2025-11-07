@@ -1,0 +1,8 @@
+<!DOCTYPE html><body><pre id="r"></pre><script>
+function add(x, y) {            // 1
+  return x + y;                 // 2
+}
+const mul = (x, y) => x * y;    // 3
+const result = { sum: add(2,3), product: mul(2,3) }; // 4
+document.getElementById('r').textContent = JSON.stringify(result);
+</script></body></html>

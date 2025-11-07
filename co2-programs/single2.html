@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Concepts Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .box {
+            width: 200px;
+            height: 100px;
+            background-color: lightblue;
+            margin-top: 10px;
+            text-align: center;
+            line-height: 100px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>JavaScript Concepts in One Project</h1>
+
+    <!-- Form for user input -->
+    <form id="userForm">
+        <label>Name:
+            <input type="text" id="name" required>
+        </label>
+        <br><br>
+        <label>Email:
+            <input type="email" id="email" required>
+        </label>
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <hr>
+
+    <!-- Output area -->
+    <div id="output"></div>
+    <div class="box" id="colorBox">Hover Me!</div>
+
+    <script>
+        /* 1. INTRODUCTION & SYNTAX */
+        console.log("JavaScript loaded successfully!");
+
+        /* 2. DATA TYPES */
+        let myName = "John";         // String
+        let myAge = 25;              // Number
+        let isStudent = true;        // Boolean
+        let skills = ["HTML", "CSS", "JS"]; // Array
+        let person = { name: "John", age: 25 }; // Object
+
+        /* 3. OPERATORS */
+        let sum = 5 + 3;             // Arithmetic
+        let isAdult = myAge >= 18;   // Comparison
+        let bothTrue = true && false; // Logical
+
+        /* 4. FUNCTIONS & ARROW FUNCTIONS */
+        function greet(name) {
+            return "Hello " + name;
+        }
+        const greetArrow = (name) => `Hi ${name}`;
+
+        /* 5. CONDITIONALS & LOOPS */
+        if (isAdult) {
+            console.log("You are an adult");
+        } else {
+            console.log("You are underage");
+        }
+
+        for (let skill of skills) {
+            console.log("Skill:", skill);
+        }
+
+        /* 6. SETS & MAPS */
+        let mySet = new Set([1, 2, 2, 3]); // Unique values
+        let myMap = new Map();
+        myMap.set("name", "John");
+        myMap.set("age", 25);
+
+        /* 7. DOM MANIPULATION */
+        document.getElementById("output").innerHTML = "<b>Welcome to the JS Demo</b>";
+
+        /* 8. EVENT HANDLING */
+        document.getElementById("colorBox").addEventListener("mouseover", () => {
+            document.getElementById("colorBox").style.backgroundColor = "lightgreen";
+        });
+
+        /* 9. ES6 FEATURES */
+        const numbers = [1, 2, 3];
+        const [first, second] = numbers; // Destructuring
+        const moreNumbers = [...numbers, 4, 5]; // Spread operator
+
+        /* 10. PROMISES & ASYNC/AWAIT */
+        function fetchData() {
+            return new Promise((resolve) => {
+                setTimeout(() => resolve("Data loaded!"), 1000);
+            });
+        }
+
+        async function loadData() {
+            let data = await fetchData();
+            console.log(data);
+        }
+        loadData();
+
+        /* 11. FETCH API (Using Public API) */
+        fetch("https://jsonplaceholder.typicode.com/posts/1")
+            .then(response => response.json())
+            .then(data => console.log("API Data:", data))
+            .catch(err => console.error(err));
+
+        /* 12. FORM VALIDATION & EVENT */
+        document.getElementById("userForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            let nameValue = document.getElementById("name").value;
+            if (nameValue.length < 3) {
+                alert("Name must be at least 3 characters");
+                return;
+            }
+            localStorage.setItem("name", nameValue);
+            alert("Form submitted!");
+        });
+
+        /* 13. ERROR HANDLING */
+        try {
+            let result = riskyFunction();
+        } catch (error) {
+            console.error("Error occurred:", error);
+        }
+
+        /* 14. LOCAL & SESSION STORAGE */
+        sessionStorage.setItem("sessionKey", "Session Value");
+        console.log("From Session Storage:", sessionStorage.getItem("sessionKey"));
+
+        /* 15. CLASSES & OBJECTS */
+        class Person {
+            constructor(name, age) {
+                this.name = name;
+                this.age = age;
+            }
+            greet() {
+                return `Hello, my name is ${this.name}`;
+            }
+        }
+        let p1 = new Person("Alice", 30);
+        console.log(p1.greet());
+
+        /* 16. BUILT-IN OBJECTS */
+        console.log("Today's date:", new Date().toLocaleDateString());
+        console.log("Random number:", Math.random());
+
+        /* 17. JSON */
+        let jsonStr = JSON.stringify(person);
+        let parsedObj = JSON.parse(jsonStr);
+        console.log("JSON:", jsonStr, parsedObj);
+
+        /* 18. DEBUGGING & DEV TOOLS */
+        console.log("Open Developer Tools to debug this script!");
+    </script>
+</body>
+</html>

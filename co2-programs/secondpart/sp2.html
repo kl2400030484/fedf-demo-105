@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html><body>
+<pre id="out"></pre>
+<script>
+const s = "hello";      // 1
+const n = 42;           // 2
+const b = true;         // 3
+const nothing = null;   // 4
+let undef;              // 5
+const bigint = 9007199254740991n; // 6
+const sym = Symbol('id');        // 7
+
+const out = document.getElementById('out'); // 8
+out.textContent = [
+  `string: ${s} (${typeof s})`,
+  `number: ${n} (${typeof n})`,
+  `boolean: ${b} (${typeof b})`,
+  `null: ${nothing} (${typeof nothing}) — historical JS quirk`,
+  `undefined: ${undef} (${typeof undef})`,
+  `bigint: ${bigint} (${typeof bigint})`,
+  `symbol: ${String(sym)} (${typeof sym})`
+].join('\n');
+</script>
+</body></html>

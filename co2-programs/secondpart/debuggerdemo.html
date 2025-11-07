@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>debugger demo in js</title>
+</head>
+<body>
+    <h1>debugger demo</h1>
+    <p id="demo"></p>
+    <script>
+        function f1(a,b)
+        {
+            debugger;
+            return (a+b);
+        }
+        document.getElementById("demo").innerHTML=f1(2,3);
+    </script>
+</body>
+</html>

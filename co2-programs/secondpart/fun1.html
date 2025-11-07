@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>function demo</title>
+</head>
+<body>
+    <h1> fuunction demonstartion</h1>
+    <p id="demo"></p>
+    <script>
+        function add(x,y)
+        {
+            return (x+y);
+        }
+        const result=add(10,25);
+        document.getElementById("demo").innerHTML=`result of function=${result}`;
+        let sum=(a,b)=>console.log(a+b);
+        console.log(sum(10,56));
+    </script>
+    
+</body>
+</html>

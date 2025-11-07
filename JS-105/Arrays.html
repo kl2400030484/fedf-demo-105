@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array Demo of JS</title>
+</head>
+<body>
+    <h1>Arrays Demo in Js</h1>
+    <p id="demo"></p>
+    <script>
+        let fruit=["Banana","Apple","Mango","Grapes"];
+        document.getElementById("demo").innerText="Array Elements are: "+"\n";
+         document.getElementById("demo").innerText+=fruit+"\n";
+        fruit.push("kiwi");
+         document.getElementById("demo").innerText+="Array Elements after adding: "+"\n";
+        for(i=0;i<fruit.length;i++)
+        {
+            document.getElementById("demo").innerText+=fruit[i]+"\n";
+        }
+        fruit.pop();
+        document.getElementById("demo").innerText+="Array Elements after adding: "+"\n";
+        for(i=0;i<fruit.length;i++)
+        {
+            document.getElementById("demo").innerText+=fruit[i]+"\n";
+        }
+        document.getElementById("demo").innerText+="Array Elements using for each loop 'in': "+"\n";
+        for(let i in fruit)
+        {
+            document.getElementById("demo").innerText+=i+"\n";
+        }
+         document.getElementById("demo").innerText+="Array Elements using for each loop 'of': "+"\n";
+        for(let i of fruit)
+        {
+            document.getElementById("demo").innerText+=i+"\n";
+        }
+    </script>
+</body>
+</html>

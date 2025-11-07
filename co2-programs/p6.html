@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Animation</title>
+<style>
+    button {
+        padding: 10px 20px;
+        font-size: 18px;
+        background: blue;
+        color: white;
+        border: none;
+        transition: background 0.5s;
+    }
+    button:hover {
+        background: red;
+        cursor: pointer;
+    }
+    .box {
+        width: 100px;
+        height: 100px;
+        background: green;
+        animation: moveBox 3s infinite alternate;
+    }
+    
+    @keyframes moveBox {
+        0% { transform: translateX(0); }
+        
+        100% { transform: translateX(100px); }
+    }
+</style>
+</head>
+<body>
+
+<button>Hover Me</button>
+<div class="box"></div>
+
+</body>
+</html>

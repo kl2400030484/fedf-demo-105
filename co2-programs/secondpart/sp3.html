@@ -1,0 +1,11 @@
+<!DOCTYPE html><body><pre id="o"></pre><script>
+const a = 10, b = 3;                       // 1
+const sum = a + b, diff = a - b;          // 2
+const prod = a * b, div = a / b, mod = a % b; // 3
+const pow = a ** b;                       // 4
+const eqStrict = (2 === '2'), eqLoose = (2 == '2'); // 5
+const andVal = true && false, orVal = true || false; // 6
+const maybe = null ?? 'fallback';         // 7
+document.getElementById('o').textContent = JSON.stringify({sum,diff,prod,div,mod,pow,eqStrict,eqLoose,andVal,orVal,maybe}, null, 2);
+</script></body>
+</html>

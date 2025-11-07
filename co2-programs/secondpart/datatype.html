@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>data types</title>
+</head>
+<body>
+    <h1>datatype demonstartion</h1>
+    <pre id="demo"></pre>
+    <script>
+        const a=10;
+        const b="venki";
+        let undef;
+        const c=true;
+        const nothing=null;
+        const bigint=2555652356323n;
+        const s=Symbol('id');
+      let result="";
+      result+= "a value is="+a+ " |a type is="+typeof(a)+"\n";
+   
+        result+="b value is="+b+ " | a type is="+typeof(b)+"\n";
+   
+        result+="undef value is="+undef+ " undef type is="+typeof(undef)+"\n";
+      
+       result+="nothing value is="+nothing+ " nothing type is="+typeof(nothing)+"\n";
+      
+       result+="c value is="+c+ " c type is="+typeof(c)+"\n";
+      
+      result+="bigint value is="+bigint+ " bigint type is="+typeof(bigint)+"\n";
+      
+      result+="s value is="+s.toString+ " s type is="+typeof(s)+"\n";
+      document.getElementById("demo").textContent=result;
+      
+    </script>
+</body>
+</html>

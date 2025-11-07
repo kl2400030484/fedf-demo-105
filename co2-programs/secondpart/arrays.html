@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Arrow function</h1>
+    <p id="demo"></p>
+    <script>
+     let a=[10,20,30];
+     a.push(45);
+     document.getElementById("demo").innerText+="Array Elements are:"+"\n";
+     
+     for(let i=0;i<a.length;i++)
+     {
+        document.getElementById("demo").innerText+=a[i]+"\n";
+     }
+     a.pop(45);
+    document.getElementById("demo").innerText+="Array Elements after pop are:"+"\n";
+     for(let i=0;i<a.length;i++)
+     {
+        document.getElementById("demo").innerText+=a[i]+"\n";
+     }
+     document.getElementById("demo").innerText+="Array Elements  using in are:"+"\n";
+     for(let x in a)
+     {
+        document.getElementById("demo").innerText+=a[x]+"\n";
+     }
+     document.getElementById("demo").innerText+="Array Elements  using of are:"+"\n";
+     for(let x of a)
+     {
+        document.getElementById("demo").innerText+=x+"\n";
+     }
+     
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Function Demo</title>
+</head>
+<body>
+    <h1>Functions Demo in JS</h1>
+    <p id="demo"></p>
+    <script>
+        function f1(a,b)
+        {
+            return "sum: "+(a+b);
+        } 
+      //  let fun1=(a,b)=>{return "Addition: "+(a+b);}//
+      let fun1=(a,b)=>"Addition: "+(a+b);
+        document.getElementById("demo").innerText=fun1(10,20);
+    </script>
+</body>
+</html>

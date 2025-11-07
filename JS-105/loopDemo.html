@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loop Demo</title>
+</head>
+<body>
+    <h1>loop statment demo JS</h1>
+    <p id="demo"></p>
+    <script>
+        let i=1;
+        do        //minimum number of executions is 1 and exit control and for and while are entry control and 0 for min no.of executions;
+        {
+            document.getElementById("demo").innerText += i+"\n";
+            i++;
+        }while(i<=5);
+    </script>
+</body>
+</html>

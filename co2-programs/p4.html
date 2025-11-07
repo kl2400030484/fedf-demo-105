@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Positioning</title>
+<style>
+    .box { width: 150px; height: 150px; color: white; padding: 10px; }
+    .static { background: red; position: static; }
+    .relative { background: blue; position: relative; top: 20px; left: 20px; }
+    .absolute { background: green; position: absolute; top: 50px; left: 200px; }
+    .fixed { background: purple; position: fixed; bottom: 10px; right: 10px; }
+    .sticky { background: orange; position: sticky; top: 0; }
+</style>
+</head>
+<body style="height:2000px;">
+
+<div class="box static">Static</div>
+<div class="box relative">Relative</div>
+<div class="box absolute">Absolute</div>
+<div class="box fixed">Fixed</div>
+<div class="box sticky">Sticky</div>
+
+<p>Scroll down to see sticky and fixed in action.</p>
+
+</body>
+</html>

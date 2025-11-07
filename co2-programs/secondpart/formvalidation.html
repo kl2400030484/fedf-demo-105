@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>Form validation</title>
+</head>
+<body>
+    <h1>I/P Data validation</h1>
+
+    <form onsubmit="return f1()">
+        <label>Enter Name:</label>
+        <input type="text" id="name"  />
+         <label>Enter Email:</label>
+        <input type="text" id="email"  />
+        <button type="submit">Submit</button>
+    </form>
+    <script>
+        function f1()
+        {
+        let name=document.getElementById("name").value;
+        let email=document.getElementById("email").value;
+        if(name==="")
+        {
+            alert("enter name filed ");
+            return false;
+        }
+        else if(!email.includes("@"))
+        {
+            alert("enter email filed with '@' ");
+            return false;
+        }
+        else
+        {
+            alert("form data submitted successfully");
+            return true;
+        }
+        }
+    </script>
+</body>
+</html>

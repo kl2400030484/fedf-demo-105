@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>read data from kb</title>
+</head>
+<body>
+    <h1>Read Data name from KB</h1>
+    
+    <form >
+        <label> Enter First Number:</label>        
+        <input type="text" id="num1" />
+        <label> Enter Second Number:</label>        
+        <input type="text" id="num2" />
+        <button type="button" onclick="f1()">ADD</button>
+       
+     </form>
+     <p id="demo"></p>
+     <script>
+       function f1()
+       {
+        let n1=document.getElementById("num1").value;
+        let n2=document.getElementById("num2").value;
+        let x=parseInt(n1);
+        let y=parseInt(n2);
+        let sum=x+y;
+        document.getElementById("demo").innerText="sum:"+sum;
+        
+        }
+        
+     </script>
+</body> 
+
+</html>

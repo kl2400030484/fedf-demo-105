@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Document metadata -->
+  <meta charset="utf-8"> <!-- Character encoding for the page -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Make layout responsive on mobile -->
+  <title>Combined Demo: HTML5 Semantics, Forms, Positioning & Animations</title>
+
+  <!-- All styles in a single <style> block so this file runs standalone -->
+  <style>
+    /* ========== Variables & basic reset ========== */
+    :root {
+      --bg: #f7fafc;            /* page background */
+      --card: #ffffff;          /* card background */
+      --accent: #0ea5e9;        /* primary accent color */
+      --accent-dark: #0369a1;   /* darker accent */
+      --muted: #6b7280;         /* muted text color */
+      --radius: 10px;           /* border radius used in cards/buttons */
+    }
+
+    * { box-sizing: border-box; } /* easier sizing */
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: var(--bg);
+      color: #0f172a;
+      line-height: 1.45;
+    }
+
+    /* ========== Header & nav (semantic) ========== */
+    header {
+      display: flex;                 /* horizontal layout for logo and nav */
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.5rem;
+      background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+      color: #fff;
+    }
+    .brand { font-weight: 700; font-size: 1.25rem; display:flex; align-items:center; gap:.6rem; }
+    .brand .logo-dot { width: 28px; height: 28px; background: white; border-radius: 6px; display:inline-block; }
+
+    /* Primary navigation */
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: .6rem;
+      padding: .35rem .6rem;
+      border-radius: 6px;
+      transition: background .18s ease, transform .15s ease; /* transition demo */
+      font-weight: 600;
+    }
+    nav a:hover { background: rgba(255,255,255,0.12); transform: translateY(-2px); }
+
+    /* ========== Sticky sub-navigation ========== */
+    .subnav {
+      position: sticky;   /* sticky example */
+      top: 0;             /* sticks to top of viewport when scrolled to */
+      z-index: 40;        /* keep it above other content */
+      background: #fff;
+      padding: .5rem 1rem;
+      border-bottom: 1px solid #e6e6e6;
+      font-size: .95rem;
+    }
+
+    /* ========== Page layout: uses feature query to prefer GRID if available ========== */
+    .wrap { max-width: 1100px; margin: 1rem auto; padding: 0 1rem; }
+
+    /* default fallback: column layout */
+    main.content { display: block; }
+
+    /* If the browser supports CSS Grid, use a two-column layout: main + aside */
+    @supports (display: grid) {
+      main.content {
+        display: grid;
+        grid-template-columns: 1fr 320px; /* main content + sidebar width */
+        gap: 1rem;
+        align-items: start;
+      }
+    }
+
+    /* Cards used across sections */
+    .card {
+      background: var(--card);
+      padding: 1rem;
+      border-radius: var(--radius);
+      box-shadow: 0 6px 18px rgba(2,6,23,0.06);
+    }
+
+    /* ========== Positioning demo (static, relative, absolute, fixed, sticky) ========== */
+    .pos-demo {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #eef2ff 0%, #fff 100%);
+      position: relative; /* makes this the positioned ancestor for absolute children */
+      height: 220px; /* height for demo so absolute/relative placement is visible */
+      overflow: hidden;
+    }
+
+    /* Static example (normal flow) */
+    .pos-static { /* no position property = static (default) */ margin-bottom: .5rem; }
+
+    /* Relative — will be in flow but offset visually by top/left */
+    .pos-relative {
+      position: relative;  /* takes normal place in flow, but we can nudge it */
+      top: 10px;
+      left: 10px;
+      display: inline-block;
+      background: #0ea5e9;
+      color: #fff;
+      padding: .35rem .6rem;
+      border-radius: 6px;
+    }
+
+    /* Absolute — removed from flow and positioned relative to nearest positioned ancestor (.pos-demo) */
+    .pos-absolute {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #10b981;
+      color: #fff;
+      padding: .35rem .6rem;
+      border-radius: 999px;
+      font-size: .9rem;
+    }
+
+    /* Fixed — attached to viewport; always visible while scrolling */
+    .fixed-support {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      background: var(--accent);
+      color: white;
+      padding: .6rem .8rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(2,6,23,.12);
+      border: 0;
+      cursor: pointer;
+      transition: transform .12s, box-shadow .12s;
+    }
+    .fixed-support:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(2,6,23,.16); }
+
+    /* small visual element inside container showing 'relative' moved element */
+    .demo-inline { display:inline-block; margin-right: .5rem; }
+
+    /* ========== Form styles & transitions ========== */
+    form { display: grid; gap: .65rem; }
+    label { display: block; font-weight: 600; color: var(--muted); }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="password"] {
+      width: 100%;
+      padding: .55rem .65rem;
+      border-radius: 8px;
+      border: 1px solid #e6e6e6;
+      font-size: 1rem;
+      transition: box-shadow .15s, border-color .15s; /* nice focus transition */
+    }
+    input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 6px 18px rgba(14,165,233,0.12);
+    }
+    .btn {
+      display: inline-block;
+      padding: .6rem .9rem;
+      background: var(--accent);
+      color: white;
+      border-radius: 8px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .12s ease, box-shadow .12s ease; /* transition demo */
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(2,6,23,.12); }
+
+    /* subtle card hover to show transition */
+    .card:hover { transform: translateY(-4px); transition: transform .18s ease; }
+
+    /* ========== Keyframes demo (pulse) ========== */
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.07); opacity: 0.9; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .pulse {
+      display: inline-block;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    /* ========== Overlay for form success (JS will create element with this class) ========== */
+    .overlay {
+      position: fixed;
+      inset: 0; /* shorthand for top:0; right:0; bottom:0; left:0 */
+      display: grid;
+      place-items: center;
+      background: rgba(2,6,23,0.45);
+      z-index: 999;
+    }
+    .overlay-card {
+      background: white;
+      padding: 1.25rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(2,6,23,.18);
+      text-align: center;
+      width: min(420px, 90%);
+    }
+
+    /* ========== Sidebar (aside) ========== */
+    aside.card { padding: 1rem; }
+
+    /* ========== Responsive rules ========== */
+    @media (max-width: 800px) {
+      /* make nav links vertical and easier to tap */
+      nav { display: flex; flex-wrap: wrap; gap: .35rem; }
+      /* Stack main + aside into single column */
+      main.content { display: block; }
+      .pos-demo { height: 160px; }
+    }
+
+    /* ========== Print rules: hide fixed support when printing ========== */
+    @media print {
+      .fixed-support { display: none; }
+      .subnav { position: static; } /* avoid sticky in print */
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ========== HEADER (semantic) ========== -->
+  <header>
+    <div class="brand" aria-hidden="false">
+      <span class="logo-dot" aria-hidden="true"></span>
+      <span>DemoSite</span>
+    </div>
+
+    <!-- Main navigation -->
+    <nav aria-label="Main navigation">
+      <a href="#intro">Home</a>
+      <a href="#form">Register</a>
+      <a href="#positioning">Positioning</a>
+      <a href="#animations">Animations</a>
+    </nav>
+  </header>
+
+  <!-- Sticky subnav that demonstrates position:sticky -->
+  <div class="subnav">
+    <div class="wrap">Sticky sub-navigation — stays at top when scrolling</div>
+  </div>
+
+  <!-- Main page wrapper -->
+  <div class="wrap">
+    <!-- Main content uses feature-query grid if available -->
+    <main class="content">
+
+      <!-- ========== Left / Primary column ========== -->
+      <section id="intro" class="card" aria-labelledby="intro-heading">
+        <h2 id="intro-heading">Semantic HTML5 & Form Demo</h2>
+        <p>This single page demonstrates semantic tags (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code>), HTML5 form attributes, CSS positioning, media queries, feature queries, transitions and keyframe animations.</p>
+
+        <!-- ========== Form (HTML5 enhancements: placeholder, required, autofocus, pattern) ========== -->
+        <form id="regForm" action="#" method="get" aria-labelledby="form-heading">
+          <h3 id="form-heading">Register (HTML5 form features)</h3>
+
+          <!-- Name: placeholder + required + autofocus on page load -->
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" placeholder="Your full name" required autofocus>
+
+          <!-- Email: type=email triggers browser email validation -->
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+          <!-- Password: pattern ensures at least 6 characters (simple example) -->
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="At least 6 characters" pattern=".{6,}" required>
+          <small style="color:var(--muted)">Password must be 6 or more characters.</small>
+
+          <!-- Phone: pattern enforces exactly 10 digits -->
+          <label for="phone">Phone (10 digits)</label>
+          <input id="phone" name="phone" type="tel" placeholder="9876543210" pattern="^[0-9]{10}$">
+
+          <!-- Submit button uses transitions defined above -->
+          <button class="btn" type="submit">Submit</button>
+        </form>
+      </section>
+
+      <!-- ========== Right / Sidebar (aside) ========== -->
+      <aside class="card" aria-labelledby="sidebar-heading">
+        <h3 id="sidebar-heading">Positioning & Animations</h3>
+
+        <!-- Positioning demo container: relative so absolute inside will be positioned to it -->
+        <div id="positioning" class="pos-demo" aria-hidden="false">
+          <!-- Static element (normal flow) -->
+          <div class="pos-static demo-inline">Static (default flow)</div>
+
+          <!-- Relative: occupies flow but is visually nudged -->
+          <div class="pos-relative demo-inline">Relative (nudged)</div>
+
+          <!-- Absolute: removed from flow and positioned to top-right of .pos-demo -->
+          <div class="pos-absolute pulse">Absolute Badge</div>
+
+          <!-- Big explanatory text at bottom-left within the demo -->
+          <div style="position:absolute; left: 12px; bottom: 12px; color:var(--muted); font-size:.9rem;">
+            Absolute is placed relative to the container (because container has position:relative).
+          </div>
+        </div>
+
+        <!-- Animations demo (transitions + keyframes) -->
+        <div class="card" style="margin-top: .75rem;">
+          <h4>Transitions & Keyframes</h4>
+          <p>Hover the button to see <strong>transition</strong>. The green circle pulses using <strong>@keyframes</strong>.</p>
+          <button class="btn" style="margin-bottom:.75rem;">Hover me</button>
+          <div style="width:48px;height:48px;border-radius:50%;background:#10b981;display:inline-block; vertical-align:middle;" class="pulse" aria-hidden="true"></div>
+        </div>
+      </aside>
+
+    </main>
+
+    <!-- Small footer area (semantic) -->
+    <footer class="card" style="margin-top:1rem;">
+      <small>© 2025 DemoSite — Example combining semantic HTML, forms, CSS positioning, media & animations</small>
+    </footer>
+  </div>
+
+  <!-- Fixed support button (demonstrates position:fixed) -->
+  <button class="fixed-support" aria-label="Support">Support</button>
+
+  <!-- Minimal JS to show form success without sending a POST (keeps local testing safe) -->
+  <script>
+    // Select the form element by id
+    const form = document.getElementById('regForm');
+
+    // When the form is submitted, this handler runs
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); // prevent the browser from navigating away (action="#")
+
+      // Use Constraint Validation API: check if the form's controls are valid
+      if (!form.checkValidity()) {
+        // If not valid, show native browser feedback
+        form.reportValidity();
+        return; // stop submission
+      }
+
+      // Gather form data using FormData (works even with file inputs)
+      const fd = new FormData(form);
+      // Turn entries into an object for easy display/logging
+      const data = Object.fromEntries(fd.entries());
+
+      // Create a simple overlay to confirm submission (no backend is contacted)
+      const overlay = document.createElement('div');
+      overlay.className = 'overlay';
+
+      // Build inner card with message — using template literal to include user name
+      overlay.innerHTML = `
+        <div class="overlay-card" role="dialog" aria-modal="true">
+          <h2>Thanks, ${(data.name || 'friend')}!</h2>
+          <p>We received your registration (demo only).</p>
+          <pre style="text-align:left;background:#f3f4f6;padding:.5rem;border-radius:6px">` + JSON.stringify(data, null, 2) + `</pre>
+          <button id="closeOverlay" class="btn" style="margin-top:.75rem;">Close</button>
+        </div>
+      `;
+
+      // Append overlay to body so it covers the page
+      document.body.appendChild(overlay);
+
+      // Close button removes overlay and resets the form
+      document.getElementById('closeOverlay').addEventListener('click', function () {
+        overlay.remove();
+        form.reset(); // clear the form fields
+      });
+    });
+  </script>
+</body>
+</html>

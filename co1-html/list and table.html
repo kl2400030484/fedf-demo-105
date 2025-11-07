@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List Demo And Table Demo</title>
+    <style>
+        *{
+            background-color: aqua;
+        }
+        th{
+            background-color: blueviolet;
+        }
+        tbody td{
+            background-color: red;
+            text-align: center;
+        }
+        tfoot td{
+            background-color: pink;
+        }
+        caption{
+            background-color: greenyellow;
+        }
+    </style>
+</head>
+<body>
+    <h1>Unordered List Demo</h1>
+    <ul>
+        <li>ball</li>
+        <li>bat</li>
+        <li>cat</li>
+    </ul>
+    <h1>My favorute subjects</h1>
+    <ol>
+        <li>Java</li>
+        <li>Frount End</li>
+        <li>Back End</li>
+        <li>Full Stack</li>
+    </ol>
+    <table border="1" align="center">
+        <thead>
+            <caption>Student Result</caption>
+            <tr>
+                <th rowspan="2">S.No</th>
+                <th rowspan="2">SName</th>
+                <th colspan="3">Marks</th>
+                <th rowspan="2">Total</th>
+                <th rowspan="2">Grade</th>
+            </tr>
+            <tr>
+                <th>Java</th>
+                <th>DSA</th>
+                <th>Python</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>Abhi</td>
+                <td>100</td>
+                <td>99</td>
+                <td>80</td>
+                <td>279</td>
+                <td>A</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Byte</td>
+                <td>10</td>
+                <td>100</td>
+                <td>100</td>
+                <td>210</td>
+                <td>A+</td>
+            </tr>  
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="5">Average</td>
+                <td>250</td>
+                <td>-</td>
+            </tr>
+        </tfoot>
+    </table>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Form Elements Demo</title>
+    <style>
+        *{
+            background-color: antiquewhite;
+            text-align: center;
+        }
+        .buttons{
+            color: blue;
+        }
+        #b2{
+            background-color: aqua;
+        }
+        #b3{
+            background-color: chartreuse;
+        }
+        #b1{
+            background-color: red;
+        }
+        #b1:hover{
+            cursor: pointer;
+            background-color: white;
+        }
+        nav{
+            background-color: rgb(229, 255, 0);
+        }
+        nav a{
+            background-color: rgb(229, 255, 0);
+            height: 20px;
+            text-decoration: none;
+            color: black;
+            padding: 10px;
+            display: inline-flex;
+        }
+        nav a:hover{
+            cursor: pointer;
+            background-color:aqua;
+        }
+        @media screen and(max-width:500px) {
+            body{
+                background-color: aqua;
+            }
+            h1{
+                color: pink;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- */radio for single option eg gender and checkbox for multiple
+     method - get/post to send a request to server then we use post "eg signup" if we want response then we use get*/ -->
+    <h1>Welcome to my portfolio</h1>
+    <nav>
+        <a href="#">Personal Information</a>
+        <a href="#">Preferences</a>
+        <a href="#">Additional Information</a>
+
+    </nav>
+    <form action="#" method="get">
+        <fieldset>
+            <legend>Personal information</legend>
+            <label>Full Name:</label>
+            <input type="text" id="fname" name="fname" placeholder="Enter your full name" required /> 
+            <!--if we mention required the user should enter name without that he cannot submit the form -->
+            <br>
+            <label>Email:</label>
+            <input type="email" id="email" name="email" placeholder="Enter Email@gamil.com" required/><br>
+            <label>Password:</label>
+            <input type="password" id="pass" required><br>
+            <label>Date of Birth:</label>
+            <input type="date" id="dob" name="dob" placeholder="select your date of birth"/><br>
+            <label>Website URL:</label>
+            <input type="url" id="url" name="url" placeholder="enter url of site"/>
+        </fieldset>
+        <fieldset>
+            <legend>Preferences</legend>
+            <label>Select Gender:</label><br>
+            <label>Male:</label>
+            <input type="radio" id="male" name="gender" value="male"> 
+            <label>Female:</label>
+            <input type="radio" id="female" name="gender" value="males"> <br>
+            <label>Languages:</label><br>
+            <label>Telugu</label>
+            <input type="checkbox" id="telugu" name="Languages" value="Languages"><br>
+            <label>English</label>
+            <input type="checkbox" id="english" name="Languages" value="Languages"><br>
+            <label>Hindi</label>
+            <input type="checkbox" id="hindi" name="Languages" value="Languages"><br>
+            <label>Select country:</label>
+            <select id="country">
+                <option value=" ">select country</option>
+                <option value="India">India</option>
+                <option value="pakisthan">pakisthan</option>
+                <option value="USA">USA</option>
+                <option value="Russia">Russia</option>
+            </select><br>
+            <label>About Me:</label><br>
+            <textarea id="about" name="about" rows="5" placeholder="Give basic information"></textarea>
+        </fieldset>
+        <fieldset>
+            <legend>Additional Information</legend>
+            <label>Upload File</label>
+            <input type="file" id="file" name="file" accept=".pdf">
+            <div class="buttons">
+                <input type="submit" value="submit" id="b1">
+                <input type="reset" value="reset" id="b2">
+                <input type="button" value="onclick" onclick="alert('button clicked')" id="b3">
+            </div>
+        </fieldset>
+    </form>
+</body>
+</html>

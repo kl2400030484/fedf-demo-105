@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Json demo</title>
+</head>
+<body>
+    <h1>JSON Demonstration in JS</h1>
+    <p id="demo"></p>
+    <script>
+    let person={
+        name:"Anu",
+        id:1234
+    }
+    let pj=JSON.stringify(person);
+    document.getElementById("demo").innerHTML=pj;
+    let jo=JSON.parse(pj);
+    document.getElementById("demo").innerHTML+=jo.name+"<br/>"+jo.id;  
+    </script>
+</body>
+</html>

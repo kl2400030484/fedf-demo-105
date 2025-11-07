@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Form with action + JS Validation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 2rem; }
+    form { max-width: 420px; }
+    label { display:block; margin-top: 1rem; font-weight: 600; }
+    input[type="text"], input[type="email"], input[type="password"], input[type="number"] {
+      width: 100%; padding: .6rem .7rem; margin-top: .35rem; border: 1px solid #bbb; border-radius: .5rem;
+    }
+    .row { margin-top: .4rem; }
+    .error { color: #b00020; font-size: .9rem; min-height: 1.1em; }
+    .ok { color: #0a7f2e; font-size: .9rem; }
+    button { margin-top: 1rem; padding: .7rem 1.1rem; border: 0; border-radius: .6rem; cursor: pointer; }
+    button[type="submit"] { background: #0b5; color: white; }
+    button[type="reset"] { background: #eee; margin-left: .5rem; }
+    .hint { font-size: .85rem; color: #555; }
+  </style>
+</head>
+<body>
+
+  <h1>Sign Up</h1>
+
+  <!-- ACTION: this is where the form will POST when validation passes.
+       target="_blank" just opens the result in a new tab for demo purposes. -->
+  <form id="signupForm" action="id.html" method="post" target="_blank" novalidate>
+    
+    <label for="name">Full Name</label>
+    <input id="name" name="name" type="text" placeholder="e.g., A. R. Lakshmi" required minlength="3" />
+    <div class="error" id="nameErr"></div>
+
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" placeholder="you@example.com" required />
+    <div class="error" id="emailErr"></div>
+
+    <label for="age">Age <span class="hint">(13–120)</span></label>
+    <input id="age" name="age" type="number" min="13" max="120" required />
+    <div class="error" id="ageErr"></div>
+
+    <label for="password">Password <span class="hint">(min 8 chars, 1 letter & 1 number)</span></label>
+    <input id="password" name="password" type="password" required />
+    <div class="error" id="passErr"></div>
+
+    <label for="confirm">Confirm Password</label>
+    <input id="confirm" name="confirm" type="password" required />
+    <div class="error" id="confirmErr"></div>
+
+    <div class="row">
+      <label>
+        <input id="terms" name="terms" type="checkbox" required />
+        I agree to the Terms
+      </label>
+      <div class="error" id="termsErr"></div>
+    </div>
+
+    <button type="submit">Create account</button>
+    <button type="reset">Clear</button>
+    <div id="formMsg" class="ok" aria-live="polite"></div>
+  </form>
+
+  <script>
+    const form = document.getElementById('signupForm');
+
+    // Small helper to set error text and aria-invalid flag
+    function setError(input, msg) {
+      const errBox = document.getElementById(input.id + 'Err');
+      if (msg) {
+        errBox.textContent = msg;
+        input.setAttribute('aria-invalid', 'true');
+      } else {
+        errBox.textContent = '';
+        input.removeAttribute('aria-invalid');
+      }
+    }
+
+    function validate() {
+      let valid = true;
+      const name = document.getElementById('name');
+      const email = document.getElementById('email');
+      const age = document.getElementById('age');
+      const password = document.getElementById('password');
+      const confirm = document.getElementById('confirm');
+      const terms = document.getElementById('terms');
+
+      // Basic HTML5 validity first (required, type, min/max, minlength)
+      for (const field of [name, email, age, password, confirm, terms]) {
+        setError(field, ''); // clear previous
+        if (!field.checkValidity()) {
+          valid = false;
+          // Friendly messages for common cases
+          if (field.validity.valueMissing) setError(field, 'This field is required.');
+          else if (field === email && field.validity.typeMismatch) setError(field, 'Please enter a valid email.');
+          else if (field === age && (field.validity.rangeUnderflow || field.validity.rangeOverflow)) setError(field, 'Age must be between 13 and 120.');
+          else if (field === name && field.validity.tooShort) setError(field, 'Name must be at least 3 characters.');
+          else setError(field, 'Please fix this field.');
+        }
+      }
+
+      // Custom password strength: ≥8 chars, at least 1 letter and 1 number
+      const pass = password.value;
+      const strong = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/;
+      if (pass && !strong.test(pass)) {
+        valid = false;
+        setError(password, 'Password must be 8+ chars and include a letter and a number.');
+      }
+
+      // Confirm password match
+      if (password.value && confirm.value && password.value !== confirm.value) {
+        valid = false;
+        setError(confirm, 'Passwords do not match.');
+      }
+
+      // Terms required (HTML5 already does it, but we show message)
+      if (!terms.checked) {
+        valid = false;
+        setError(terms, 'You must accept the Terms to continue.');
+      }
+
+      return valid;
+    }
+
+    // Validate on submit
+    form.addEventListener('submit', (e) => {
+      document.getElementById('formMsg').textContent = '';
+      const ok = validate();
+      if (!ok) {
+        e.preventDefault(); // stop submission
+        // Move focus to first invalid field for accessibility
+        const firstInvalid = form.querySelector('[aria-invalid="true"]');
+        if (firstInvalid) firstInvalid.focus();
+      } else {
+        // Optional: show a quick success message (the form still submits)
+        document.getElementById('formMsg').textContent = 'Looks good! Submitting…';
+      }
+    });
+
+    // Live validation as user types/leaves a field
+    form.addEventListener('input', (e) => {
+      if (e.target.matches('input')) validate();
+    });
+    form.addEventListener('blur', (e) => {
+      if (e.target.matches('input')) validate();
+    }, true);
+
+    // Clear messages on reset
+    form.addEventListener('reset', () => {
+      for (const el of form.querySelectorAll('.error')) el.textContent = '';
+      for (const el of form.querySelectorAll('[aria-invalid="true"]')) el.removeAttribute('aria-invalid');
+      document.getElementById('formMsg').textContent = '';
+    });
+  </script>
+</body>
+</html>
